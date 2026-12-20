@@ -38,7 +38,7 @@ def Library():
         case 4:
             book.Add(name=input("Name: "), author=input("Author: "), isbn=input("ISBN: "), genre=input("Genre: "), available="Available")
         case 5:
-            toModify = int(input("Enter the ISBN for the book you are modifying: "))
+            toModify = input("Enter the ISBN for the book you are modifying: ")
             valueToModify = input("Modify? : (1)Title " \
                         "(2)Genre " \
                         "(3)Author " \
