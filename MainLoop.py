@@ -1,4 +1,5 @@
 import Book as book
+
 def Library():
     library1 = int(input("LIBRARY PLEASE INPUT NUMBER:" \
     "(1)Find Book" \
@@ -26,18 +27,18 @@ def Library():
                 case 4:
                     book.Search("iSBN", find2, True)
                 case 5:
-                    book.Search("Availability", find2, True)
+                    book.Search("Available", find2, True)
                 case 6:
                     book.Search("Times", find2, True)
         case 2:
             isbn = input("Input the ISBN: ")
-            book.Borrow(isbn, "out")
+            book.Borrow(isbn, True)
         case 3:
             Graph()
         case 4:
             book.Add(name=input("Name: "), author=input("Author: "), isbn=input("ISBN: "), genre=input("Genre: "), available="Available")
         case 5:
-            toModify = input("Enter the ISBN for the book you are modifying: ")
+            toModify = int(input("Enter the ISBN for the book you are modifying: "))
             valueToModify = input("Modify? : (1)Title " \
                         "(2)Genre " \
                         "(3)Author " \
@@ -59,8 +60,6 @@ def Library():
                 case 6:
                     book.Search("Times",toModify, modifyTo, True)
 
-
-
 def Graph():
     print("b")
 
@@ -74,9 +73,6 @@ def Student():
         case 1:
             print("case")
             
-
-
-
 book.initialize()
 while True:
     

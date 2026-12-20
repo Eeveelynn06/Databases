@@ -58,13 +58,13 @@ def Search(searchBy, searchTerm, searchOrValue):
             case _:
                 print("Incorrect Formatting")
 
-def Add(name, author, isbn, genre, available):
-    books[name] = {"Name":name,"Author":author,"iSBN":isbn,"Genre":genre,"Available":available}
+def Add(name, author, isbn, genre, available,borrowed):
+    books[name] = {"Name":name,"Author":author,"iSBN":isbn,"Genre":genre,"Available":available,"Borrowed":borrowed}
 
 def Modify(isbn, thingModifying, modifyTo, dataCollection):
     book = Search("iSBN", isbn, False)
     if(dataCollection):
-        x = books[book].get("Times Borrowed")
+        x = int(books[book].get("Times Borrowed"))
         y = x+1
         books[book].update(thingModifying=y)
     else:
@@ -72,13 +72,13 @@ def Modify(isbn, thingModifying, modifyTo, dataCollection):
 
     
 def DeInit():
-    for i, book in enumerate(books):
-        with open("Library-Database.txt", "w") as f:
-            f.write(books[book].get("Name") + ','+books[book].get("Author") + ','+books[book].get("iSBN") + ','+books[book].get("Genre") + ','+books[book].get("Available") + ',')
+    with open("Library-Database.txt", "w") as f:
+        for i, book in enumerate(books):
+         f.write(books[book].get("Name") + ','+books[book].get("Author") + ','+books[book].get("iSBN") + ','+books[book].get("Genre") + ','+books[book].get("Available") + ',' +books[book].get("Times Borrowed"))
     
 def Borrow(isbn, outOrIn):
     if(outOrIn):
-        Modify(isbn, "Available", "Unavailable")
+        Modify(isbn, "Available", "Unavailable", False)
         Modify(isbn, "Times Borrowed", 1,True)
 
 
