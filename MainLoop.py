@@ -1,4 +1,5 @@
 import Book as book
+import Waitlist as wl
 
 def Library():
     library1 = int(input("LIBRARY PLEASE INPUT NUMBER:" \
@@ -6,7 +7,8 @@ def Library():
     "(2)Borrow Book" \
     "(3)Access Most Borrowed" \
     "(4)Add Book" \
-    "(5)Fix Book Entry"))
+    "(5)Fix Book Entry"
+    "(6)Test case"))
     match library1:
         case 1:
             find = int(input("Search by:  " \
@@ -59,6 +61,9 @@ def Library():
                     book.Search("Availability",toModify, modifyTo, True)
                 case 6:
                     book.Search("Times",toModify, modifyTo, True)
+        case 6:
+            print(wl.WaitlistCheck("Chainsaw Man"))
+
 
 def Graph():
     print("b")
