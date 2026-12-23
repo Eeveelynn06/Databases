@@ -18,12 +18,17 @@ def Seperate(studentIndex, startEntry):
                     elif char == ",":
                         startChar += 1
 
-def WaitlistCheck(request):
+def WaitlistCheck(request, count):
     with open("Waitlist.txt", "r") as f:
             for i, line in enumerate(f):
                 book = Seperate(i,0)
                 if book == request:
                     output = q.Queue()
-                    for j, line in enumerate(f):      
+                    counting = 0 
+                    for j in range(1, line.count(",")):      
                         output.put(Seperate(i,j))
-                    return output
+                        counting +=1
+                    if count:
+                        return counting
+                    else:
+                        return output

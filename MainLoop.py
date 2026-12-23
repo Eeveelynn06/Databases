@@ -8,7 +8,7 @@ def Library():
     "(3)Access Most Borrowed" \
     "(4)Add Book" \
     "(5)Fix Book Entry"
-    "(6)Test case"))
+    "(6)Read Book Waitlist"))
     match library1:
         case 1:
             find = int(input("Search by:  " \
@@ -62,10 +62,16 @@ def Library():
                 case 6:
                     book.Search("Times",toModify, modifyTo, True)
         case 6:
-            output = wl.WaitlistCheck("Chainsaw Man")
-            print(output.get())
-            while output.full():
-                print(output.get())
+            title = input("Please entire the books title, be exact")
+            output = wl.WaitlistCheck(title, False)
+            count = wl.WaitlistCheck(title, True)
+            output2 = ""
+            for i in range(count):
+                if i == 0:
+                    output2 = output.get() + " , "
+                output2 = output2 + " , " + output.get()
+            print(output2)
+            
 
 
 def Graph():
