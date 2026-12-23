@@ -62,7 +62,10 @@ def Library():
                 case 6:
                     book.Search("Times",toModify, modifyTo, True)
         case 6:
-            print(wl.WaitlistCheck("Chainsaw Man"))
+            output = wl.WaitlistCheck("Chainsaw Man")
+            print(output.get())
+            while output.full():
+                print(output.get())
 
 
 def Graph():

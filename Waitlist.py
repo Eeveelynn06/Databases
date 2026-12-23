@@ -11,9 +11,7 @@ def Seperate(studentIndex, startEntry):
             if i == studentIndex:             
                 for char in line:
                     if startChar == startEntry:
-                        if char == " ":
-                            pass
-                        elif char != ",":
+                        if char != ",":
                             wantedEntry = wantedEntry + char
                         else:
                             return(wantedEntry)
@@ -25,10 +23,9 @@ def WaitlistCheck(request):
             for i, line in enumerate(f):
                 book = Seperate(i,0)
                 if book == request:
-                    output = q.Queue
+                    output = q.Queue()
                     for j, line in enumerate(f):      
                         output.put(Seperate(i,j))
-                    print(output.get())
                     return output
                     
 WaitlistCheck("Chainsaw Man")
