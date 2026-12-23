@@ -27,5 +27,3 @@ def WaitlistCheck(request):
                     for j, line in enumerate(f):      
                         output.put(Seperate(i,j))
                     return output
-                    
-WaitlistCheck("Chainsaw Man")
