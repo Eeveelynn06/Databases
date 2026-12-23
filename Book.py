@@ -28,8 +28,8 @@ def initialize():
             available = SeperateEntries(i, 4)
             timesBorrowed = SeperateEntries(i,5)
             
-            books[name] = {"Name":name,"Author":author,"iSBN":isbn,"Genre":genre,"Available":available,"Times Borrowed":timesBorrowed}     
-        print(books)    
+            books[name] = {"Name":name,"Author":author,"iSBN":isbn,"Genre":genre,"Available":available,"Borrowed":timesBorrowed}     
+        return books
 
 def Search(searchBy, searchTerm, searchOrValue):
     for i in books:
@@ -61,24 +61,27 @@ def Search(searchBy, searchTerm, searchOrValue):
 def Add(name, author, isbn, genre, available,borrowed):
     books[name] = {"Name":name,"Author":author,"iSBN":isbn,"Genre":genre,"Available":available,"Borrowed":borrowed}
 
-def Modify(isbn, thingModifying, modifyTo, dataCollection):
-    book = Search("iSBN", isbn, False)
+def Modify(name, thingModifying, modifyTo, dataCollection):
     if(dataCollection):
-        x = int(books[book].get("Times Borrowed"))
-        y = x+1
-        books[book].update(thingModifying=y)
+        x = int(books[name].get("Borrowed"))
+        y = x + 1
+        z = books[name]
+        z["Borrowed"] = y
+        books[name] = z
     else:
-        books[book].update(thingModifying=modifyTo) 
+        x = books[name]
+        x[thingModifying] = modifyTo
+        books[name] = x
 
     
 def DeInit():
     with open("Library-Database.txt", "w") as f:
         for i, book in enumerate(books):
-         f.write(books[book].get("Name") + ','+books[book].get("Author") + ','+books[book].get("iSBN") + ','+books[book].get("Genre") + ','+books[book].get("Available") + ',' +books[book].get("Times Borrowed"))
+         f.write(books[book].get("Name") + ','+books[book].get("Author") + ','+books[book].get("iSBN") + ','+books[book].get("Genre") + ','+books[book].get("Available") + ',' +books[book].get("Borrowed"))
     
-def Borrow(isbn, outOrIn):
+def Borrow(name, outOrIn):
     if(outOrIn):
-        Modify(isbn, "Available", "Unavailable", False)
-        Modify(isbn, "Times Borrowed", 1,True)
+        Modify(name, "Available", "Unavailable", False)
+        Modify(name, "Borrowed", 1,True)
 
 

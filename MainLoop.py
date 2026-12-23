@@ -1,5 +1,6 @@
 import Book as book
 import Waitlist as wl
+import Student as student
 
 def Library():
     library1 = int(input("LIBRARY PLEASE INPUT NUMBER:" \
@@ -33,8 +34,16 @@ def Library():
                 case 6:
                     book.Search("Times", find2, True)
         case 2:
-            isbn = input("Input the ISBN: ")
-            book.Borrow(isbn, True)
+            name = input("Input the name: ")
+            temp = books[name]
+            if temp.get("Available") == "Available":
+                book.Borrow(temp.get("Name"), True)
+                print("Book is now borrowed")
+            else:
+                x = input("Apologies, this book is unavailable. Would you like to be added to the waitlist? [Y/N] ")
+                y = int(input("What is your student id? "))
+                if x == "Y":
+                    wl.WaitlistAdd(temp["Name"],y)  
         case 3:
             Graph()
         case 4:
@@ -64,12 +73,10 @@ def Library():
         case 6:
             title = input("Please entire the books title, be exact")
             output = wl.WaitlistCheck(title, False)
-            count = wl.WaitlistCheck(title, True)
-            output2 = ""
+            count = wl.WaitlistCheck(title, True) - 1
+            output2 = output.get() + " , "
             for i in range(count):
-                if i == 0:
-                    output2 = output.get() + " , "
-                output2 = output2 + " , " + output.get()
+                output2 = output2  + output.get() + " , "
             print(output2)
             
 
@@ -87,7 +94,8 @@ def Student():
         case 1:
             print("case")
             
-book.initialize()
+books = book.initialize()
+students = student.initialize()
 while True:
     
     Menu1 = int(input("MENU PLEASE INPUT NUMBER:    " \
@@ -99,7 +107,8 @@ while True:
     match Menu1:
         case 1:
             Library()
-
+        case 3:
+            StudentMenu()
         case 4:
             book.DeInit()
             False

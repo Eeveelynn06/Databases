@@ -26,6 +26,7 @@ def initialize():
             borrowed = SeperateStudents(i, 2)
             fines = SeperateStudents(i,3)
             students[id] = {"id" : id, "Name":name,"Borrowed":borrowed, "Fines":fines}
+        return students
 
 def Add(id, name, borrowed, fines):
     students[id] = {"id" : id, "Name":name,"Borrowed":borrowed, "Fines":fines}

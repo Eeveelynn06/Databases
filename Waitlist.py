@@ -32,3 +32,19 @@ def WaitlistCheck(request, count):
                         return counting
                     else:
                         return output
+
+def WaitlistAdd(book, id):
+    with open("Waitlist.txt", "r+") as f:
+        check = False
+        for i, line in enumerate(f):
+            name = Seperate(i,0)   
+            if name == book:
+                f.write(name+",")
+                for j in range(1, line.count(",")):      
+                    f.write(Seperate(i,j)+",")
+                f.write(str(id)+",")
+            elif check != 1:
+                f.write(name+",")
+                for j in range(1, line.count(",")):      
+                    f.write(Seperate(i,j)+",")
+                f.write(str(id)+",")
