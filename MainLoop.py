@@ -35,19 +35,7 @@ def Library():
                 case 6:
                     book.Search("Borrowed", find2, True)
         case 2:
-            name = input("Input the name: ")
-            if name in books:
-                temp = books[name]
-                if temp.get("Available") == "Available":
-                    book.Borrow(temp.get("Name"), True)
-                    print("Book is now borrowed")
-                else:
-                    x = input("Apologies, this book is unavailable. Would you like to be added to the waitlist? [Y/N] ")
-                    y = int(input("What is your student id? "))
-                    if x == "Y":
-                        wl.WaitlistAdd(temp["Name"],y)
-            else:
-                print("Apologies we don't have that book")  
+            Borrow()
         case 3:
             Graph()
         case 4:
@@ -91,19 +79,48 @@ def Graph():
     for name, details in sorted_books.items():
         print(f"{name}:{details.get("Borrowed")}")
     
-        
-
-
+def Borrow():
+    name = input("Input the name: ")
+    if name in books:
+        temp = books[name]
+        if temp.get("Available") == "Available":
+            book.Borrow(temp.get("Name"), True)
+            print("Book is now borrowed")
+        else:
+            x = input("Apologies, this book is unavailable. Would you like to be added to the waitlist? [Y/N] ")
+            y = int(input("What is your student id? "))
+            if x == "Y":
+                wl.WaitlistAdd(temp["Name"],y)
+    else:
+        print("Apologies we don't have that book")        
 
 def Student():
     Student1 = int(input("What would you like to do: " \
     "(1) Access student details" \
     "(2) Borrow book" \
     "(3) View waitlists" \
-    "(4) View most borrowed books"))
+    "(4) View most borrowed books" \
+    "(5) Add student"))
     match Student1:
         case 1:
-            print("case")
+            id = int(input("Please provide student id: "))
+            index = list(students)
+            if id in index:
+                print(students[id])
+            else:
+                print("id cannot be found")
+        case 2:
+            Borrow()
+        case 3:
+            x = "HI :3"
+        case 4:
+            Graph()
+        case 5:
+            id = int(input("ID: "))
+            name = input("Name: ")
+            currentlyBorrowed = input("What book do they currently borrow: ")
+            fine = int(input(""))
+            Student.Add()
             
 books = book.initialize()
 students = student.initialize()
@@ -121,7 +138,7 @@ while True:
         case 2:
             Graph()
         case 3:
-            StudentMenu()
+            Student()
         case 4:
             book.DeInit()
             student.DeInit()
