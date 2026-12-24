@@ -53,7 +53,7 @@ def Search(searchBy, searchTerm, searchOrValue):
                 if books[i].get("Available") == searchTerm:
                     print(books[i])
             case "Times":
-                if books[i].get("Times Borrowed") == searchTerm:
+                if str(books[i].get("Times Borrowed")) == str(searchTerm):
                     print(books[i])
             case _:
                 print("Incorrect Formatting")
