@@ -89,7 +89,7 @@ def Graph():
     y = list(books)
     sorted_books = dict(sorted(books.items(), key = lambda item: int(item[1].get("Borrowed") or 0),reverse=True))
     for name, details in sorted_books.items():
-        print(f"{name}:{details.get("borrowed")}")
+        print(f"{name}:{details.get("Borrowed")}")
     
         
 
