@@ -36,15 +36,18 @@ def Library():
                     book.Search("Times", find2, True)
         case 2:
             name = input("Input the name: ")
-            temp = books[name]
-            if temp.get("Available") == "Available":
-                book.Borrow(temp.get("Name"), True)
-                print("Book is now borrowed")
+            if name in books:
+                temp = books[name]
+                if temp.get("Available") == "Available":
+                    book.Borrow(temp.get("Name"), True)
+                    print("Book is now borrowed")
+                else:
+                    x = input("Apologies, this book is unavailable. Would you like to be added to the waitlist? [Y/N] ")
+                    y = int(input("What is your student id? "))
+                    if x == "Y":
+                        wl.WaitlistAdd(temp["Name"],y)
             else:
-                x = input("Apologies, this book is unavailable. Would you like to be added to the waitlist? [Y/N] ")
-                y = int(input("What is your student id? "))
-                if x == "Y":
-                    wl.WaitlistAdd(temp["Name"],y)  
+                print("Apologies we don't have that book")  
         case 3:
             Graph()
         case 4:
@@ -87,11 +90,9 @@ def Graph():
     for i in range(len(y)):
         q = []
         x = books[str(y[i])]
-        for i in range(len(q)):
-            if int(x["Borrowed"] >= q[i]):
-                for j in len(q):
-                    q[j+1] = q[i]
-                q[0] = x
+        q = sorted(books["Borrowed"])
+
+
     print(q)
 
 

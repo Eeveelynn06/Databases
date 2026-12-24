@@ -53,4 +53,4 @@ def Modify(id, thingModifying, modifyTo, dataCollection):
 def DeInit():
     with open("Student-Database.txt", "w") as f:
         for i, student in enumerate(students):
-            f.write(students[book].get(("id")+students[book].get("Name")+students[book].get("Fines")))
+            f.write(students[student].get(("id")+students[student].get("Name")+students[student].get("Fines")))

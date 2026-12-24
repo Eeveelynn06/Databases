@@ -62,22 +62,26 @@ def Add(name, author, isbn, genre, available,borrowed):
     books[name] = {"Name":name,"Author":author,"iSBN":isbn,"Genre":genre,"Available":available,"Borrowed":borrowed}
 
 def Modify(name, thingModifying, modifyTo, dataCollection):
-    if(dataCollection):
-        x = int(books[name].get("Borrowed"))
-        y = x + 1
-        z = books[name]
-        z["Borrowed"] = y
-        books[name] = z
+    if name in books:
+        if(dataCollection):
+            #x = int(books[name].get("Borrowed"))
+            print(books[name].get("Borrowed"))
+            y = x + 1
+            z = books[name]
+            z["Borrowed"] = y
+            books[name] = z
+        else:
+            x = books[name]
+            x[thingModifying] = modifyTo
+            books[name] = x
     else:
-        x = books[name]
-        x[thingModifying] = modifyTo
-        books[name] = x
+        print("Apologies we don't have that book")
 
     
 def DeInit():
     with open("Library-Database.txt", "w") as f:
         for i, book in enumerate(books):
-         f.write(books[book].get("Name") + ','+books[book].get("Author") + ','+books[book].get("iSBN") + ','+books[book].get("Genre") + ','+books[book].get("Available") + ',' +books[book].get("Borrowed") + "\n")
+         f.write(books[book].get("Name") + ','+books[book].get("Author") + ','+books[book].get("iSBN") + ','+books[book].get("Genre") + ','+books[book].get("Available") + ',' +books[book].get("Borrowed") + "," + "\n")
     
 def Borrow(name, outOrIn):
     if(outOrIn):

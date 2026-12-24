@@ -1,2 +1,2 @@
-Chainsaw Man Vol.1,Tatsuki Fujimoto,983-000-000-1,Action,Available,0
-Chainsaw Man Vol.2,Tatsuki Fujimoto,983-000-000-2,Action,Available,0
+Chainsaw Man Vol.1,Tatsuki Fujimoto,983-000-000-1,Action,Available,0,
+Chainsaw Man Vol2.,Tatsuki Fujimoto,983-000-000-2,Action,Available,0,
