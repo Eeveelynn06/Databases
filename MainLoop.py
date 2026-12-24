@@ -33,7 +33,7 @@ def Library():
                 case 5:
                     book.Search("Available", find2, True)
                 case 6:
-                    book.Search("Times", find2, True)
+                    book.Search("Borrowed", find2, True)
         case 2:
             name = input("Input the name: ")
             if name in books:
@@ -87,13 +87,11 @@ def Library():
 
 def Graph():
     y = list(books)
-    for i in range(len(y)):
-        q = []
-        x = books[str(y[i])]
-        q = sorted(books["Borrowed"])
-
-
-    print(q)
+    sorted_books = dict(sorted(books.items(), key = lambda item: int(item[1].get("Borrowed") or 0),reverse=True))
+    for name, details in sorted_books.items():
+        print(f"{name}:{details.get("borrowed")}")
+    
+        
 
 
 
