@@ -64,7 +64,7 @@ def Add(name, author, isbn, genre, available,borrowed):
 def Modify(name, thingModifying, modifyTo, dataCollection):
     if name in books:
         if(dataCollection):
-            #x = int(books[name].get("Borrowed"))
+            x = int(books[name].get("Borrowed"))
             print(books[name].get("Borrowed"))
             y = x + 1
             z = books[name]
