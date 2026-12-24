@@ -17,16 +17,20 @@ def SeperateEntries(bookIndex, startEntry):
                             return(wantedEntry)
                     elif char == ",":
                         startChar += 1
+                if startChar == startEntry:
+                    return wantedEntry.rstrip("\r\n")
 
 def initialize():
     with open("Library-Database.txt", "r") as f:
         for i, line in enumerate(f):
+            if not line.strip():
+                continue
             name = SeperateEntries(i, 0)
             author = SeperateEntries(i, 1)
             isbn = SeperateEntries(i, 2)
             genre = SeperateEntries(i,3)
             available = SeperateEntries(i, 4)
-            timesBorrowed = int(SeperateEntries(i,5))
+            timesBorrowed = int(SeperateEntries(i,5) or 0)
             
             books[name] = {"Name":name,"Author":author,"iSBN":isbn,"Genre":genre,"Available":available,"Borrowed":timesBorrowed}     
         return books
@@ -52,19 +56,19 @@ def Search(searchBy, searchTerm, searchOrValue):
             case "Available":
                 if books[i].get("Available") == searchTerm:
                     print(books[i])
-            case "Times":
-                if str(books[i].get("Times Borrowed")) == str(searchTerm):
+            case "Times" | "Borrowed":
+                if str(books[i].get("Borrowed")) == str(searchTerm):
                     print(books[i])
             case _:
                 print("Incorrect Formatting")
 
 def Add(name, author, isbn, genre, available,borrowed):
-    books[name] = {"Name":name,"Author":author,"iSBN":isbn,"Genre":genre,"Available":available,"Borrowed":borrowed}
+    books[name] = {"Name":name,"Author":author,"iSBN":isbn,"Genre":genre,"Available":available,"Borrowed":int(borrowed)}
 
 def Modify(name, thingModifying, modifyTo, dataCollection):
     if name in books:
         if(dataCollection):
-            x = int(books[name].get("Borrowed"))
+            x = int(books[name].get("Borrowed") or 0)
             print(books[name].get("Borrowed"))
             y = x + 1
             z = books[name]
@@ -74,6 +78,8 @@ def Modify(name, thingModifying, modifyTo, dataCollection):
             x = books[name]
             x[thingModifying] = modifyTo
             books[name] = x
+            if thingModifying == "Name" and modifyTo !=name:
+                books[modifyTo] = books.pop(name)
     else:
         print("Apologies we don't have that book")
 
@@ -81,9 +87,13 @@ def Modify(name, thingModifying, modifyTo, dataCollection):
 def DeInit():
     with open("Library-Database.txt", "w") as f:
         for i, book in enumerate(books):
-         f.write(books[book].get("Name") + ','+books[book].get("Author") + ','+books[book].get("iSBN") + ','+books[book].get("Genre") + ','+books[book].get("Available") + ',' +str(books[book].get("Borrowed")) + "," + "\n")
+         f.write(str(books[book].get("Name") or "") + ','+str(books[book].get("Author") or "") + ','+str(books[book].get("iSBN") or "") + ','+str(books[book].get("Genre") or "") + ','+str(books[book].get("Available") or "") + ',' +str(books[book].get("Borrowed") if books[book].get("Borrowed") is not None else 0) + "," + "\n")
     
 def Borrow(name, outOrIn):
-    if(outOrIn):
-        Modify(name, "Available", "Unavailable", False)
-        Modify(name, "Borrowed", 1,True)
+    x = books[name]
+    if x["Available"]:
+        if(outOrIn):
+            Modify(name, "Available", "Unavailable", False)
+            Modify(name, "Borrowed", 1,True)
+    else:
+        Modify(name, "Available", "Available", False)
