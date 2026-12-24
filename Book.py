@@ -77,11 +77,9 @@ def Modify(name, thingModifying, modifyTo, dataCollection):
 def DeInit():
     with open("Library-Database.txt", "w") as f:
         for i, book in enumerate(books):
-         f.write(books[book].get("Name") + ','+books[book].get("Author") + ','+books[book].get("iSBN") + ','+books[book].get("Genre") + ','+books[book].get("Available") + ',' +books[book].get("Borrowed"))
+         f.write(books[book].get("Name") + ','+books[book].get("Author") + ','+books[book].get("iSBN") + ','+books[book].get("Genre") + ','+books[book].get("Available") + ',' +books[book].get("Borrowed") + "\n")
     
 def Borrow(name, outOrIn):
     if(outOrIn):
         Modify(name, "Available", "Unavailable", False)
         Modify(name, "Borrowed", 1,True)
-
-

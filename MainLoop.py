@@ -1,6 +1,7 @@
 import Book as book
 import Waitlist as wl
 import Student as student
+import queue as q
 
 def Library():
     library1 = int(input("LIBRARY PLEASE INPUT NUMBER:" \
@@ -47,7 +48,7 @@ def Library():
         case 3:
             Graph()
         case 4:
-            book.Add(name=input("Name: "), author=input("Author: "), isbn=input("ISBN: "), genre=input("Genre: "), available="Available")
+            book.Add(name=input("Name: "), author=input("Author: "), isbn=input("ISBN: "), genre=input("Genre: "), available="Available", borrowed="0")
         case 5:
             toModify = input("Enter the ISBN for the book you are modifying: ")
             valueToModify = input("Modify? : (1)Title " \
@@ -82,7 +83,18 @@ def Library():
 
 
 def Graph():
-    print("b")
+    y = list(books)
+    for i in range(len(y)):
+        q = []
+        x = books[str(y[i])]
+        for i in range(len(q)):
+            if int(x["Borrowed"] >= q[i]):
+                for j in len(q):
+                    q[j+1] = q[i]
+                q[0] = x
+    print(q)
+
+
 
 def Student():
     Student1 = int(input("What would you like to do: " \
@@ -107,9 +119,12 @@ while True:
     match Menu1:
         case 1:
             Library()
+        case 2:
+            Graph()
         case 3:
             StudentMenu()
         case 4:
             book.DeInit()
+            student.DeInit()
             False
             break
