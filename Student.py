@@ -36,7 +36,7 @@ def Search(searchBy, searchTerm):
         match searchBy:
             case "id":
                 if students[i].get("id") == searchTerm:
-                    print(books[i])
+                    print(students[i])
             case "Name":
                 if students[i].get("Name") == searchTerm:
                     print(students[i])

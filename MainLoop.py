@@ -112,15 +112,16 @@ def Student():
         case 2:
             Borrow()
         case 3:
-            x = "HI :3"
+            book = input("Which book? ")
+            wl.WaitlistCheck(book, False)
         case 4:
             Graph()
         case 5:
             id = int(input("ID: "))
             name = input("Name: ")
             currentlyBorrowed = input("What book do they currently borrow: ")
-            fine = int(input(""))
-            Student.Add()
+            fine = int(input("Any fines: "))
+            Student.Add(id, name, currentlyBorrowed, fine)
             
 books = book.initialize()
 students = student.initialize()
