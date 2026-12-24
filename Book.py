@@ -26,7 +26,7 @@ def initialize():
             isbn = SeperateEntries(i, 2)
             genre = SeperateEntries(i,3)
             available = SeperateEntries(i, 4)
-            timesBorrowed = SeperateEntries(i,5)
+            timesBorrowed = int(SeperateEntries(i,5))
             
             books[name] = {"Name":name,"Author":author,"iSBN":isbn,"Genre":genre,"Available":available,"Borrowed":timesBorrowed}     
         return books
