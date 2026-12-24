@@ -42,34 +42,47 @@ def Library():
             book.Add(name=input("Name: "), author=input("Author: "), isbn=input("ISBN: "), genre=input("Genre: "), available="Available", borrowed="0")
         case 5:
             toModify = input("Enter the ISBN for the book you are modifying: ")
-            valueToModify = input("Modify? : (1)Title " \
+            valueToModify = int(input("Modify? : (1)Title " \
                         "(2)Genre " \
                         "(3)Author " \
                         "(4)ISBN " \
                         "(5)Availability " \
-                        "(6)Times Borrowed ")
+                        "(6)Times Borrowed "))
             modifyTo = input("Please enter what you are modifying it to: ")
-            match valueToModify:
-                case 1:
-                    book.Modify("Name",toModify, modifyTo, True)
-                case 2:
-                    book.Search("Genre",toModify, modifyTo, True)
-                case 3:
-                    book.Search("Author",toModify, modifyTo, True)
-                case 4:
-                    book.Search("iSBN",toModify, modifyTo, True)
-                case 5:
-                    book.Search("Availability",toModify, modifyTo, True)
-                case 6:
-                    book.Search("Times",toModify, modifyTo, True)
+            # Look up the book's dictionary key (title) from its ISBN before modifying
+            targetName = book.Search("iSBN", toModify, False)
+            if targetName is None:
+                print("Apologies we don't have that book")
+            else:
+                # Call book.Modify (not book.Search) with dataCollection=False to overwrite the chosen field
+                match valueToModify:
+                    case 1:
+                        book.Modify(targetName, "Name", modifyTo, False)
+                    case 2:
+                        book.Modify(targetName, "Genre", modifyTo, False)
+                    case 3:
+                        book.Modify(targetName, "Author", modifyTo, False)
+                    case 4:
+                        book.Modify(targetName, "iSBN", modifyTo, False)
+                    case 5:
+                        book.Modify(targetName, "Available", modifyTo, False)
+                    case 6:
+                        book.Modify(targetName, "Borrowed", int(modifyTo), False)
         case 6:
             title = input("Please entire the books title, be exact")
             output = wl.WaitlistCheck(title, False)
-            count = wl.WaitlistCheck(title, True) - 1
-            output2 = output.get() + " , "
-            for i in range(count):
-                output2 = output2  + output.get() + " , "
-            print(output2)
+            # Guard against missing waitlist entries (WaitlistCheck returns None) or empty queues
+            if output is None:
+                print("No waitlist for this book")
+            else:
+                count = wl.WaitlistCheck(title, True)
+                if count > 0:
+                    output2 = output.get() + " , "
+                    for i in range(count - 1):
+                        output2 = output2  + output.get() + " , "
+                    print(output2)
+                else:
+                    print("Waitlist is empty")
             
 
 
@@ -88,8 +101,8 @@ def Borrow():
             print("Book is now borrowed")
         else:
             x = input("Apologies, this book is unavailable. Would you like to be added to the waitlist? [Y/N] ")
-            y = int(input("What is your student id? "))
-            if x == "Y":
+            if x.upper() == "Y":
+                y = int(input("What is your student it? "))
                 wl.WaitlistAdd(temp["Name"],y)
     else:
         print("Apologies we don't have that book")        
@@ -103,7 +116,7 @@ def Student():
     "(5) Add student"))
     match Student1:
         case 1:
-            id = int(input("Please provide student id: "))
+            id = input("Please provide student id: ")
             index = list(students)
             if id in index:
                 print(students[id])
@@ -113,15 +126,22 @@ def Student():
             Borrow()
         case 3:
             book = input("Which book? ")
-            wl.WaitlistCheck(book, False)
+            output = wl.WaitlistCheck(book, False)
+            if output is None:
+                print("No waitlist for this book")
+            else:
+                items = []
+                while not output.empty():
+                    items.append(output,get())
+                print(" , ".join(items))
         case 4:
             Graph()
         case 5:
-            id = int(input("ID: "))
+            id = input("ID: ")
             name = input("Name: ")
             currentlyBorrowed = input("What book do they currently borrow: ")
             fine = int(input("Any fines: "))
-            Student.Add(id, name, currentlyBorrowed, fine)
+            student.Add(id, name, currentlyBorrowed, fine)
             
 books = book.initialize()
 students = student.initialize()

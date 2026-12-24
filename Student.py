@@ -17,15 +17,18 @@ def SeperateStudents(studentIndex, startEntry):
                             return(wantedEntry)
                     elif char == ",":
                         startChar += 1
+                if startChar == startEntry:
+                    return wantedEntry,rstrip("\r\n")
 
 def initialize():
     with open("Student-Database.txt", "r") as f:
         for i, line in enumerate(f):
-            id = SeperateStudents(i, 0)
-            name = SeperateStudents(i, 1)
-            borrowed = SeperateStudents(i, 2)
-            fines = SeperateStudents(i,3)
-            students[id] = {"id" : id, "Name":name,"Borrowed":borrowed, "Fines":fines}
+            if not line:
+                id = SeperateStudents(i, 0)
+                name = SeperateStudents(i, 1)
+                borrowed = SeperateStudents(i, 2)
+                fines = SeperateStudents(i,3)
+                students[id] = {"id" : id, "Name":name,"Borrowed":borrowed, "Fines":fines}
         return students
 
 def Add(id, name, borrowed, fines):
@@ -47,10 +50,18 @@ def Search(searchBy, searchTerm):
                 print("Incorrect Formatting")
 
 def Modify(id, thingModifying, modifyTo, dataCollection):
-    students = Search("id", id, False)
-    students[id].update(thingModifying=modifyTo) 
+    if id in students:
+        students[id][thingModifying] = modifyTo
+    else:
+        print("Student id not found")
 
 def DeInit():
     with open("Student-Database.txt", "w") as f:
         for i, student in enumerate(students):
-            f.write(students[student].get(("id")+students[student].get("Name")+students[student].get("Fines")))
+            s = students[student]
+            f.write(
+                f"{s.get('id') or ''},"
+                f"{s.get('Name') or ''},"
+                f"{s.get('Borrowed') or ''},"
+                f"{s.get('Fines') if s.get('Fines') is not None else 0},\n"
+            )
