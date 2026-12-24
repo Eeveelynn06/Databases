@@ -17,6 +17,8 @@ def Seperate(studentIndex, startEntry):
                             return(wantedEntry)
                     elif char == ",":
                         startChar += 1
+                if startChar == startEntry:
+                    return wantedEntry.rstrip("\r\n")
 
 def WaitlistCheck(request, count):
     with open("Waitlist.txt", "r") as f:
@@ -34,17 +36,29 @@ def WaitlistCheck(request, count):
                         return output
 
 def WaitlistAdd(book, id):
-    with open("Waitlist.txt", "r+") as f:
-        check = False
-        for i, line in enumerate(f):
-            name = Seperate(i,0)   
-            if name == book:
-                f.write(name+",")
-                for j in range(1, line.count(",")):      
-                    f.write(Seperate(i,j)+",")
-                f.write(str(id)+",")
-            elif check != 1:
-                f.write(name+",")
-                for j in range(1, line.count(",")):      
-                    f.write(Seperate(i,j)+",")
-                f.write(str(id)+",")
+    # Read all lines first; writing to a file while iterating over it corrupts the stream
+    with open("Waitlist.txt", "r") as f:
+        lines = f.readlines()
+
+    found = False
+    new_lines = []
+    for line in lines:
+        if not line.strip():
+            continue
+        clean_line = line.rstrip("\r\n")
+        name = clean_line.split(",", 1)[0]
+        if name == book:
+            # Ensure a trailing comma before appending the new student id
+            if not clean_line.endswith(","):
+                clean_line += ","
+            new_lines.append(f"{clean_line}{id},\n")
+            found = True
+        else:
+            # Keep other books' waitlists unchanged
+            new_lines.append(f"{clean_line}\n")
+
+    if not found:
+        new_lines.append(f"{book},{id},\n")
+
+    with open("Waitlist.txt", "w") as f:
+        f.writelines(new_lines)

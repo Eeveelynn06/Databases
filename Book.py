@@ -91,10 +91,10 @@ def DeInit():
     
 def Borrow(name, outOrIn):
     x = books[name]
-    if x["Available"] == "Available":
-        if(outOrIn):
-            Modify(name, "Available", "Unavailable", False)
-            Modify(name, "Borrowed", 1,True)
-    else:
-        if not outOrIn:
+    # Compare against the string "Available" since any non-empty string is truthy.
+    if outOrIn and x["Available"] == "Available":
+        Modify(name, "Available", "Unavailable", False)
+        Modify(name, "Borrowed", 1, True)
+    # Return the book when outOrIn is False.
+    elif not outOrIn:
             Modify(name, "Available", "Available", False)
